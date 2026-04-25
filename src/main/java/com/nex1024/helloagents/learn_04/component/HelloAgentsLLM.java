@@ -33,6 +33,7 @@ public class HelloAgentsLLM {
 
     public String think(List<Message> messageList) {
         try {
+            System.out.println(String.format("\uD83E\uDDE0 正在调用 %s 模型...",model));
             // 构建请求头
             Map<String, String> headers = Map.of("Authorization", "Bearer " + apiKey,
                     "Content-Type", "application/json");
@@ -50,7 +51,7 @@ public class HelloAgentsLLM {
             // 解析响应
             String answer = mapper.readTree(response)
                     .path("choices").path(0).path("message").path("content").asText();
-
+            System.out.println(answer);
             return answer;
         } catch (Exception e) {
             log.error("LLM 调用失败", e);
